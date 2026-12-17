@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
 	&& echo "built GOOS=${TARGETOS} GOARCH=${TARGETARCH}"
 
 # Final image platform comes from `podman build --platform=...`.
-FROM registry.access.redhat.com/ubi9/ubi-minimal:1794186410@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db
+FROM registry.access.redhat.com/ubi9/ubi-minimal:1797412520@sha256:cdad2bb34938366adda32bf0577b401825b78c0f07bcf2bbd3242b684320a5eb
 # Owned by root and world-readable, so OpenShift's arbitrary UID (group 0) can run it.
 COPY --from=build --chown=0:0 /tmp/out/ai-grid-provider-backend /ai-grid-provider-backend
 USER 1001
